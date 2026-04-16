@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Cerrito – Authentic Mexican Restaurant, Menlo Park CA</title>
+  <meta name="description" content="Authentic Mexican food in Menlo Park. Camarones Veracruz, fish tacos, carne asada burritos. 4.6★ on Google. Dine-in and takeout. Call (650) 854-7300." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "El Cerrito",
+    "image": ["images/photo0.jpg","images/photo1.jpg","images/photo2.jpg"],
+    "description": "Modest strip-mall spot offering sizable servings of Mexican basics such as burritos and mole platters.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "325 Sharon Park Dr B4",
+      "addressLocality": "Menlo Park",
+      "addressRegion": "CA",
+      "postalCode": "94025",
+      "addressCountry": "US"
+    },
+    "telephone": "+16508547300",
+    "priceRange": "$$",
+    "servesCuisine": "Mexican",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.6",
+      "reviewCount": "513"
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"08:00","closes":"21:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"08:00","closes":"14:00"}
+    ]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --chile:   #8b2500;
+      --sand:    #f5ede0;
+      --dark:    #1c1208;
+      --gold:    #d4a017;
+      --green:   #2d5a27;
+      --cream:   #faf6ef;
+      --muted:   #6b5c48;
+      --text:    #2a1f0f;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%; z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(28,18,8,0.93);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,160,23,0.25);
+    }
+    .nav-logo { font-family: 'Fraunces', serif; color: var(--sand); font-size: 1.1rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(245,237,224,0.75); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.6px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-reserve { background: var(--chile); color: var(--sand) !important; padding: 0.4rem 1rem; border-radius: 4px; }
+    .nav-reserve:hover { background: #6b1b00 !important; color: var(--sand) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 620px;
+      position: relative; display: flex; align-items: flex-end;
+      overflow: hidden; background: var(--dark);
+    }
+    .hero-mosaic {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr;
+    }
+    .hero-mosaic img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+    .hero-mosaic img:first-child { grid-row: 1/3; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,18,8,0.97) 0%, rgba(28,18,8,0.3) 55%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 3rem 3rem 4rem;
+      max-width: 700px;
+    }
+    .hero-cuisine {
+      display: inline-block;
+      font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      color: var(--sand); line-height: 1; letter-spacing: -1px;
+    }
+    .hero-content h1 em { font-style: italic; color: var(--gold); }
+    .hero-tagline {
+      margin-top: 1.2rem; font-size: 1.05rem;
+      color: rgba(245,237,224,0.75); line-height: 1.6; font-weight: 300;
+    }
+    .hero-badges {
+      margin-top: 1.8rem; display: flex; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(245,237,224,0.1);
+      border: 1px solid rgba(212,160,23,0.35);
+      color: var(--sand); padding: 0.45rem 1rem;
+      border-radius: 50px; font-size: 0.88rem;
+    }
+    .hero-btns { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; background: var(--chile); color: var(--sand);
+      padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none;
+      font-weight: 600; font-size: 1rem; letter-spacing: 0.3px; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #6b1b00; }
+    .btn-secondary {
+      display: inline-block; border: 1.5px solid rgba(245,237,224,0.4);
+      color: var(--sand); padding: 0.85rem 2rem; border-radius: 4px;
+      text-decoration: none; font-size: 1rem; transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5.5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2.5px;
+      color: var(--chile); font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem); color: var(--dark); line-height: 1.2;
+    }
+
+    /* ── STORY ── */
+    #story { background: var(--cream); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .story-img-stack { position: relative; }
+    .story-img-stack img:first-child {
+      width: 100%; border-radius: 4px; display: block;
+    }
+    .story-img-stack img:last-child {
+      position: absolute; bottom: -30px; right: -30px;
+      width: 55%; border-radius: 4px;
+      border: 4px solid var(--cream);
+      box-shadow: 0 8px 32px rgba(28,18,8,0.2);
+    }
+    .story-text p {
+      color: var(--muted); line-height: 1.85; margin-top: 1.2rem; font-size: 1.05rem;
+    }
+    .story-stat-row {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(28,18,8,0.1);
+    }
+    .stat-item .stat-num {
+      font-family: 'Fraunces', serif; font-size: 2.5rem; color: var(--chile); line-height: 1;
+    }
+    .stat-item .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── MENU HIGHLIGHTS ── */
+    #menu { background: var(--dark); }
+    .menu-section-title { font-family: 'Fraunces', serif; color: var(--sand); font-size: 2.5rem; }
+    .menu-eyebrow { color: var(--gold); }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      margin-top: 3rem; background: rgba(245,237,224,0.08); border-radius: 8px; overflow: hidden;
+    }
+    .menu-item {
+      padding: 2rem 1.8rem; background: rgba(28,18,8,0.6);
+      transition: background 0.2s;
+    }
+    .menu-item:hover { background: rgba(139,37,0,0.25); }
+    .menu-item-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .menu-item-name {
+      font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--sand);
+    }
+    .menu-item-desc {
+      margin-top: 0.5rem; color: rgba(245,237,224,0.6); font-size: 0.9rem; line-height: 1.6;
+    }
+    .menu-note {
+      margin-top: 2.5rem; color: rgba(245,237,224,0.5); font-size: 0.88rem; text-align: center;
+    }
+
+    /* ── PHOTO GALLERY ── */
+    #gallery { padding: 0; background: var(--dark); }
+    .gallery-strip {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; height: 420px; gap: 4px;
+    }
+    .gallery-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--sand); }
+    .reviews-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .big-score { font-family: 'Fraunces', serif; font-size: 5rem; color: var(--chile); line-height: 1; }
+    .score-meta { font-size: 0.9rem; color: var(--muted); }
+    .stars-gold { color: var(--gold); font-size: 1.3rem; letter-spacing: 2px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .review-card {
+      background: white; border-radius: 8px; padding: 1.8rem;
+      box-shadow: 0 2px 16px rgba(28,18,8,0.06);
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+    .review-text { margin-top: 0.8rem; color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
+    .review-author { margin-top: 1.2rem; font-weight: 600; font-size: 0.88rem; color: var(--dark); }
+    .review-date { font-size: 0.8rem; color: #aaa; margin-top: 0.2rem; }
+
+    /* ── HOURS ── */
+    #hours { background: var(--chile); }
+    .hours-section-title { font-family: 'Fraunces', serif; color: var(--sand); font-size: 2.5rem; }
+    .hours-eyebrow { color: rgba(245,237,224,0.6); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid rgba(245,237,224,0.15); }
+    .hours-table td { padding: 0.75rem 0; font-size: 0.95rem; }
+    .hours-table td:first-child { color: rgba(245,237,224,0.65); width: 130px; }
+    .hours-table td:last-child { color: var(--sand); font-weight: 600; }
+    .hours-table .today { background: rgba(245,237,224,0.1); }
+    .hours-table .today td { color: var(--gold) !important; }
+    .info-col h3 { font-family: 'Fraunces', serif; color: var(--sand); font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .info-row { display: flex; gap: 0.9rem; margin-bottom: 1rem; color: rgba(245,237,224,0.8); font-size: 0.95rem; line-height: 1.6; }
+    .info-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+
+    /* ── RESERVATION FORM ── */
+    #reserve { background: var(--cream); }
+    .form-wrap { max-width: 700px; margin: 0 auto; }
+    .form-intro { margin-top: 1rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .reservation-form {
+      margin-top: 2.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--dark);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      border: 1.5px solid #d9c9b0; border-radius: 4px;
+      padding: 0.72rem 0.9rem; font-family: inherit; font-size: 0.95rem;
+      color: var(--text); background: white; transition: border-color 0.2s; width: 100%;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { outline: none; border-color: var(--chile); }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .party-size-grid {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem;
+    }
+    .party-btn {
+      padding: 0.65rem 0; border: 1.5px solid #d9c9b0; border-radius: 4px;
+      background: white; font-family: inherit; font-size: 0.95rem; cursor: pointer;
+      transition: all 0.15s; color: var(--text);
+    }
+    .party-btn:hover { border-color: var(--chile); color: var(--chile); }
+    .party-btn.selected { background: var(--chile); border-color: var(--chile); color: white; font-weight: 600; }
+    .party-size-label {
+      grid-column: 1 / -1;
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--dark); margin-bottom: -0.5rem;
+    }
+    .form-submit {
+      grid-column: 1 / -1;
+      background: var(--chile); color: var(--sand); border: none;
+      padding: 0.95rem 2rem; border-radius: 4px; font-size: 1rem;
+      font-weight: 600; letter-spacing: 0.4px; cursor: pointer;
+      transition: background 0.2s; font-family: inherit;
+    }
+    .form-submit:hover { background: #6b1b00; }
+    .form-submit:disabled { background: #aaa; cursor: not-allowed; }
+    .form-status {
+      grid-column: 1 / -1; padding: 1rem; border-radius: 4px; font-size: 0.95rem; display: none;
+    }
+    .form-status.success {
+      background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; display: block;
+    }
+    .form-status.error {
+      background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; display: block;
+    }
+    .setup-note {
+      margin-top: 1rem; padding: 0.9rem 1.2rem;
+      background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;
+      font-size: 0.85rem; color: #856404;
+    }
+    .setup-note strong { display: block; margin-bottom: 0.3rem; }
+
+    /* ── MAP ── */
+    #map { padding: 0; }
+    #map iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(245,237,224,0.55);
+      text-align: center; padding: 2.5rem 2rem; font-size: 0.88rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-mosaic { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+      .hero-mosaic img:not(:first-child) { display: none; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-img-stack img:last-child { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-strip { grid-template-columns: 1fr; height: auto; }
+      .gallery-strip img { height: 220px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .reservation-form { grid-template-columns: 1fr; }
+      .party-size-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">El Cerrito</a>
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#reserve" class="nav-reserve">Reserve a Table</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-mosaic">
+      <img src="images/photo0.jpg" alt="El Cerrito food Menlo Park" />
+      <img src="images/photo2.jpg" alt="El Cerrito Mexican restaurant" />
+      <img src="images/photo4.jpg" alt="El Cerrito dishes" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-cuisine">Authentic Mexican · Menlo Park</span>
+      <h1>El <em>Cerrito</em></h1>
+      <p class="hero-tagline">Sizable portions, fresh ingredients, and flavors that bring people back from Iceland — just to eat here again.</p>
+      <div class="hero-badges">
+        <span class="badge">⭐ 4.6 · 513 Google Reviews</span>
+        <span class="badge">Breakfast · Lunch · Dinner</span>
+        <span class="badge">Dine-in &amp; Takeout</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#reserve" class="btn-primary">Reserve a Table</a>
+        <a href="tel:+16508547300" class="btn-secondary">Call (650) 854-7300</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="section-inner">
+      <div class="story-grid">
+        <div class="story-img-stack">
+          <img src="images/photo3.jpg" alt="El Cerrito signature dish Menlo Park" />
+          <img src="images/photo1.jpg" alt="El Cerrito food platter" />
+        </div>
+        <div class="story-text">
+          <p class="eyebrow">Our Story</p>
+          <h2 class="section-title">Real Mexican Food,<br />Made With Heart</h2>
+          <p>Tucked into Sharon Park Drive, El Cerrito has been the Peninsula's hidden gem for authentic Mexican cooking — the kind where the shrimp is fresh, the sauces are built from scratch, and the portions actually fill you up.</p>
+          <p>Our Camarones Veracruz — shrimp in a rich Guajillo-chipotle sauce — is the dish that earns five-star reviews from people who've eaten across the U.S. and Mexico. Our fish tacos keep Stanford researchers coming back every week. This is the real thing.</p>
+          <div class="story-stat-row">
+            <div class="stat-item">
+              <div class="stat-num">4.6★</div>
+              <div class="stat-label">Google Rating</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">513</div>
+              <div class="stat-label">Reviews</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">$$</div>
+              <div class="stat-label">Price Range</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS -->
+  <section id="menu">
+    <div class="section-inner">
+      <p class="eyebrow menu-eyebrow">What We're Known For</p>
+      <h2 class="menu-section-title">Fan Favorites</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-icon">🍤</div>
+          <div class="menu-item-name">Camarones Veracruz</div>
+          <div class="menu-item-desc">Fresh shrimp in a slow-built Guajillo-chipotle tomato sauce. The dish that earns 10-star reviews.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon">🌮</div>
+          <div class="menu-item-name">Fish Tacos</div>
+          <div class="menu-item-desc">Grilled sea bass, incredibly fresh and flavorful. The reason regulars come back every week.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon">🌯</div>
+          <div class="menu-item-name">Super Burrito</div>
+          <div class="menu-item-desc">Carne asada, flavorful and crisped up just right. Sizable portions that actually fill you up.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon">🔥</div>
+          <div class="menu-item-name">Camarones a la Diabla</div>
+          <div class="menu-item-desc">Deviled shrimp with heat and depth. One of the Peninsula's best versions.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon">🫔</div>
+          <div class="menu-item-name">Enchiladas &amp; Mole</div>
+          <div class="menu-item-desc">Classic preparations, made properly. The mole platter is exactly what you're hoping for.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-icon">☀</div>
+          <div class="menu-item-name">Breakfast Menu</div>
+          <div class="menu-item-desc">Open from 7:30 AM weekdays and 8 AM weekends. Start your day right.</div>
+        </div>
+      </div>
+      <p class="menu-note">Full menu available in-restaurant and by phone · (650) 854-7300</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <div id="gallery">
+    <div class="gallery-strip">
+      <img src="images/photo0.jpg" alt="El Cerrito platter Menlo Park" />
+      <img src="images/photo2.jpg" alt="El Cerrito interior" />
+      <img src="images/photo4.jpg" alt="El Cerrito food close up" />
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="section-inner">
+      <div class="reviews-header">
+        <div>
+          <p class="eyebrow">What Guests Say</p>
+          <h2 class="section-title">People Come Back<br />From Iceland for This</h2>
+        </div>
+        <div style="text-align:right">
+          <div class="big-score">4.6</div>
+          <div class="stars-gold">★★★★★</div>
+          <div class="score-meta">513 Google reviews</div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Without hyperbole, this Camarones Veracruz was probably the best seafood dish I've had. I've eaten Mexican restaurants across the U.S. and Mexico. The shrimp was fresh and perfectly cooked. I would give this 10 stars if I could."</p>
+          <div class="review-author">Andrew J. Yang</div>
+          <div class="review-date">3 months ago · Google</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Me and my wife loves the fish taco and camarones a la diabla. If I visit Stanford again, this is the first place I want to have a lunch. Personal best."</p>
+          <div class="review-author">Dongha Kim</div>
+          <div class="review-date">8 months ago · Google</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Lovely spot — food was so good with great portion size. Got the super burrito with carne asada. The meat was so flavorful and crisped up nicely. Definitely gets busy — come hungry!"</p>
+          <div class="review-author">Craig Kawashima</div>
+          <div class="review-date">3 months ago · Google</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="section-inner">
+      <p class="eyebrow hours-eyebrow">Find Us</p>
+      <h2 class="hours-section-title">Hours &amp; Location</h2>
+      <div class="hours-grid">
+        <div>
+          <table class="hours-table" id="hoursTable">
+            <tr><td>Monday</td><td>7:30 AM – 9:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>7:30 AM – 9:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>7:30 AM – 9:00 PM</td></tr>
+            <tr><td>Thursday</td><td>7:30 AM – 9:00 PM</td></tr>
+            <tr><td>Friday</td><td>7:30 AM – 9:00 PM</td></tr>
+            <tr><td>Saturday</td><td>8:00 AM – 9:00 PM</td></tr>
+            <tr><td>Sunday</td><td>8:00 AM – 2:00 PM</td></tr>
+          </table>
+        </div>
+        <div class="info-col">
+          <h3>Visit Us</h3>
+          <div class="info-row"><span class="info-icon">📍</span><span>325 Sharon Park Dr, Suite B4<br />Menlo Park, CA 94025<br /><em style="font-size:0.85rem;opacity:0.7">Next to Safeway — don't trust Apple Maps, it sends you to CVS!</em></span></div>
+          <div class="info-row"><span class="info-icon">📞</span><span><a href="tel:+16508547300" style="color:var(--sand)">(650) 854-7300</a></span></div>
+          <div class="info-row"><span class="info-icon">🍽</span><span>Dine-in &amp; Takeout available<br />DoorDash delivery also offered</span></div>
+          <div class="info-row"><span class="info-icon">🅿</span><span>Free parking in Sharon Park Shopping Center lot</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION FORM -->
+  <section id="reserve">
+    <div class="section-inner">
+      <div class="form-wrap">
+        <p class="eyebrow">Join Us for a Meal</p>
+        <h2 class="section-title">Reserve a Table</h2>
+        <p class="form-intro">Let us know you're coming. We'll hold a table for your party — and make sure it's ready when you arrive. For same-day reservations, feel free to call us directly.</p>
+
+        <form class="reservation-form" id="reserveForm" novalidate>
+          <input type="hidden" name="business" value="El Cerrito">
+          <div class="form-field">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" placeholder="First &amp; Last Name" required />
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="(650) 555-0100" required />
+          </div>
+          <div class="form-field">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-field">
+            <label for="date">Date *</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+
+          <!-- Party Size visual selector -->
+          <p class="party-size-label">Party Size *</p>
+          <div class="party-size-grid" role="group" aria-label="Party size">
+            <button type="button" class="party-btn" data-val="1">1</button>
+            <button type="button" class="party-btn" data-val="2">2</button>
+            <button type="button" class="party-btn" data-val="3">3</button>
+            <button type="button" class="party-btn" data-val="4">4</button>
+            <button type="button" class="party-btn" data-val="5">5</button>
+            <button type="button" class="party-btn" data-val="6+">6+</button>
+          </div>
+          <input type="hidden" id="party_size" name="party_size" required />
+
+          <div class="form-field">
+            <label for="time">Preferred Time *</label>
+            <select id="time" name="time" required>
+              <option value="">Select a time…</option>
+              <optgroup label="Breakfast (Mon–Fri)">
+                <option>7:30 AM</option><option>8:00 AM</option>
+                <option>8:30 AM</option><option>9:00 AM</option>
+                <option>9:30 AM</option><option>10:00 AM</option>
+                <option>10:30 AM</option><option>11:00 AM</option>
+              </optgroup>
+              <optgroup label="Lunch">
+                <option>11:30 AM</option><option>12:00 PM</option>
+                <option>12:30 PM</option><option>1:00 PM</option>
+                <option>1:30 PM</option><option>2:00 PM</option>
+              </optgroup>
+              <optgroup label="Dinner">
+                <option>5:00 PM</option><option>5:30 PM</option>
+                <option>6:00 PM</option><option>6:30 PM</option>
+                <option>7:00 PM</option><option>7:30 PM</option>
+                <option>8:00 PM</option><option>8:30 PM</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="occasion">Occasion (optional)</label>
+            <select id="occasion" name="occasion">
+              <option value="Regular visit">Regular visit</option>
+              <option value="Birthday">Birthday 🎂</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Business lunch">Business lunch</option>
+              <option value="Family gathering">Family gathering</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="requests">Special Requests (optional)</label>
+            <textarea id="requests" name="special_requests" placeholder="Dietary restrictions, accessibility needs, high chair, specific seating preference…"></textarea>
+          </div>
+          <div class="form-status" id="reserveStatus"></div>
+          <button type="submit" class="form-submit" id="reserveBtn">Reserve My Table →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div id="map">
+    <iframe
+      src="https://maps.google.com/maps?q=325+Sharon+Park+Dr+B4,+Menlo+Park,+CA+94025&output=embed&z=15"
+      allowfullscreen loading="lazy"
+      title="El Cerrito location map">
+    </iframe>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 El Cerrito &nbsp;·&nbsp; 325 Sharon Park Dr B4, Menlo Park, CA 94025 &nbsp;·&nbsp; <a href="tel:+16508547300">(650) 854-7300</a></p>
+  </footer>
+
+  <script>
+    // ── HIGHLIGHT TODAY IN HOURS TABLE ──────────────────────────────────────
+    const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const today = dayNames[new Date().getDay()];
+    document.querySelectorAll("#hoursTable tr").forEach(row => {
+      if (row.cells[0] && row.cells[0].textContent.trim() === today) {
+        row.classList.add("today");
+      }
+    });
+
+    // ── DATE PICKER MIN ──────────────────────────────────────────────────────
+    document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+    // ── PARTY SIZE BUTTONS ──────────────────────────────────────────────────
+    document.querySelectorAll(".party-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".party-btn").forEach(b => b.classList.remove("selected"));
+        this.classList.add("selected");
+        document.getElementById("party_size").value = this.dataset.val;
+      });
+    });
+
+    // ── RESERVATION FORM ────────────────────────────────────────────────────
+    // Replace this URL after deploying google-apps-script-backend.gs
+    const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwVi4zAxvgW8Ai238E0BhjjS5noqbpyZjYz07bdZlAXeMDOHlQyCth_ILk8M7y9FXLy/exec";
+
+    document.getElementById("reserveForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn    = document.getElementById("reserveBtn");
+      const status = document.getElementById("reserveStatus");
+      status.className = "form-status";
+      status.textContent = "";
+
+      // Validate party size separately (hidden input)
+      if (!document.getElementById("party_size").value) {
+        status.className = "form-status error";
+        status.textContent = "Please select a party size.";
+        return;
+      }
+
+      const form = e.target;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      const payload = {
+        name:             document.getElementById("name").value.trim(),
+        phone:            document.getElementById("phone").value.trim(),
+        email:            document.getElementById("email").value.trim() || "—",
+        date:             document.getElementById("date").value,
+        party_size:       document.getElementById("party_size").value,
+        time:             document.getElementById("time").value,
+        occasion:         document.getElementById("occasion").value,
+        special_requests: document.getElementById("requests").value.trim() || "—"
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      // Demo mode
+      if (FORM_ENDPOINT === "YOUR_SCRIPT_URL_HERE") {
+        await new Promise(r => setTimeout(r, 800));
+        status.className = "form-status success";
+        status.textContent = `✓ Demo mode — reservation for ${payload.name}, party of ${payload.party_size} on ${payload.date} at ${payload.time} recorded! (Connect Google Sheets to go live.)`;
+        btn.textContent = "Reservation Sent ✓";
+        return;
+      }
+
+      try {
+        const res  = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === "ok") {
+          status.className = "form-status success";
+          status.textContent = `✓ Reserved! We'll confirm your table for ${payload.party_size} on ${payload.date} at ${payload.time}. See you soon!`;
+          btn.textContent = "Reservation Confirmed ✓";
+          form.reset();
+          document.querySelectorAll(".party-btn").forEach(b => b.classList.remove("selected"));
+        } else {
+          throw new Error(json.message);
+        }
+      } catch (err) {
+        status.className = "form-status error";
+        status.textContent = "Something went wrong. Please call us directly at (650) 854-7300.";
+        btn.disabled = false;
+        btn.textContent = "Reserve My Table →";
+      }
+    });
+  </script>
+</body>
+</html>
